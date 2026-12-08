@@ -1,4 +1,3 @@
-
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({
@@ -6,28 +5,38 @@ export default async function handler(req, res) {
     });
   }
 
-  const { message } = req.body || {};
+  const { message, sessionId } = req.body || {};
 
-  if (!message || typeof message !== "string") {
+  if (!message || typeof message !== "string" || !message.trim()) {
     return res.status(400).json({
       error: "Pesan tidak boleh kosong."
     });
   }
 
-  const url = process.env.LANGFLOW_URL;
-  const apiKey = process.env.LANGFLOW_API_KEY;
-  const flowId = process.env.FLOW_ID;
+  const rawUrl = (process.env.LANGFLOW_URL || process.env.LANGFLOW_API_URL || "").trim();
+  const apiKey = (process.env.LANGFLOW_API_KEY || "").trim();
+  const flowId = (process.env.FLOW_ID || "").trim();
 
-  if (!url || !apiKey || !flowId) {
+  if (!rawUrl || !apiKey) {
     return res.status(500).json({
-      error: "Konfigurasi Langflow belum lengkap."
+      error: "Konfigurasi Langflow belum lengkap (LANGFLOW_URL/LANGFLOW_API_URL atau LANGFLOW_API_KEY kosong)."
     });
   }
 
-  try {
-    const endpoint =
-      `${url.replace(/\/$/, "")}/api/v1/run/${flowId}`;
+  const cleanUrl = rawUrl.replace(/\/+$/, "");
+  const hasRunPath = /\/api\/v1\/run\/[^/]+$/.test(cleanUrl);
 
+  let endpoint = cleanUrl;
+  if (!hasRunPath) {
+    if (!flowId) {
+      return res.status(500).json({
+        error: "FLOW_ID belum diisi dan URL belum menyertakan path /api/v1/run/<FLOW_ID>."
+      });
+    }
+    endpoint = `${cleanUrl}/api/v1/run/${flowId}`;
+  }
+
+  try {
     const response = await fetch(endpoint, {
       method: "POST",
       headers: {
@@ -35,9 +44,10 @@ export default async function handler(req, res) {
         "x-api-key": apiKey
       },
       body: JSON.stringify({
-        input_value: message,
+        input_value: message.trim(),
         input_type: "chat",
-        output_type: "chat"
+        output_type: "chat",
+        session_id: sessionId || "maison-cafe-web"
       })
     });
 
@@ -46,25 +56,26 @@ export default async function handler(req, res) {
     if (!response.ok) {
       console.error("Langflow error:", data);
       return res.status(502).json({
-        error: "Langflow gagal memproses pesan."
+        error: data?.message || data?.detail || "Langflow gagal memproses pesan."
       });
     }
 
     const reply =
-      data.outputs?.[0]?.outputs?.[0]?.results?.message?.text ||
-      data.outputs?.[0]?.outputs?.[0]?.results?.message?.data?.text;
+      data?.outputs?.[0]?.outputs?.[0]?.results?.message?.text ||
+      data?.outputs?.[0]?.outputs?.[0]?.results?.message?.data?.text ||
+      data?.outputs?.[0]?.outputs?.[0]?.artifacts?.message ||
+      data?.outputs?.[0]?.outputs?.[0]?.messages?.[0]?.message;
 
     if (!reply) {
-      console.error("Format respons Langflow:", data);
+      console.error("Format respons Langflow:", JSON.stringify(data));
       return res.status(502).json({
         error: "Format respons Langflow belum sesuai."
       });
     }
 
     return res.status(200).json({ reply });
-
   } catch (error) {
-    console.error(error);
+    console.error("Server error:", error);
     return res.status(500).json({
       error: "Terjadi kesalahan pada server."
     });
