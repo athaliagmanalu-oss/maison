@@ -1,38 +1,68 @@
-const menuItems = [
-    {
-        name: "Capppuccino",
-        description: "Espresso with steamed milk and foam.",
-        price: "Rp.28.000",
-        image:"https://images.unsplash.com/photo-1534778101976-62847782c213?w=600"
-    },
-    {
-        name: "Matcha Latte",
-        description: "Smooth Japanese matcha with fresh milk.",
-        price: "Rp.32.000",
-        image:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600"       
-    },
-    {
-        name: "Butter Croissant",
-        description: "Flaky and buttery French pastry.",
-        price: "Rp.25.000",
-        image:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600"       
-    },
-    {
-        name: "Iced Coffee",
-        description: "Refreshing coffee served over ice.",
-        price: "Rp.25.000",
-        image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600"       
-    },
-    {
-        name: "Strawberry Cake",
-        description: "Soft cake with fresh strawberries.",
-        price: "Rp.30.000",
-        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600"       
-    },
-    {
-        name: "Avocado Toast",
-        description: "Toast with fresh avocado topping.",
-        price: "Rp.35.000",
-        image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600"       
-    },    
-]
+
+const chatToggle = document.getElementById("chatToggle");
+const chatBox = document.getElementById("chatBox");
+const closeChat = document.getElementById("closeChat");
+const chatForm = document.getElementById("chatForm");
+const question = document.getElementById("question");
+const chatMessages = document.getElementById("chatMessages");
+
+chatToggle.addEventListener("click", () => {
+  chatBox.classList.add("active");
+});
+
+closeChat.addEventListener("click", () => {
+  chatBox.classList.remove("active");
+});
+
+function addMessage(text, className) {
+  const message = document.createElement("div");
+  message.className = className;
+  message.textContent = text;
+  chatMessages.appendChild(message);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+chatForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const text = question.value.trim();
+
+  if (!text) return;
+
+  addMessage(text, "user-message");
+  question.value = "";
+
+  const loading = document.createElement("div");
+  loading.className = "chat-loading";
+  loading.textContent = "Maison AI sedang mengetik...";
+  chatMessages.appendChild(loading);
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: text
+      })
+    });
+
+    const data = await response.json();
+    loading.remove();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Terjadi kesalahan.");
+    }
+
+    addMessage(data.reply, "bot-message");
+
+  } catch (error) {
+    loading.remove();
+    addMessage(
+      "Maaf, chatbot sedang mengalami gangguan. Silakan coba lagi.",
+      "bot-message"
+    );
+    console.error("Chat error:", error);
+  }
+});
