@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" contant="width=device-width, initial-scale=1.0">
+    <title>Maison Cafe</title>
+    <link rel ="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2>Maison<span>Cafe.</span></h2>
+            
+            <div class="nav-links">
+                <a href="#home">Home</a>
+            <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">WELCOME TO MAISON CAFE</p>
+            <h1>A Little Coffee,<br>A Lot of Happiness.</h1>
+            <p>
+                Enjoy your favorite coffee and delicious food in a warm and cozy atmosphere.
+            </p>
+            <a href="#menu" class="btn">Explore Menu</a>
+        </div>
+    </section
+
+    <section class="about" id="about">
+        <div class="about-image"></div>
+
+        <div class="about-content">
+            <p class="tagline">OUR STORY</p>
+            <h2>A Cozy Place for Every Moment</h2>
+            <p>
+                Maison Cafe is a cozy plaze to enjoy quality coffee delicious food, 
+                and meaningful moments. We believe every cup has a story to tell.
+            </p>
+        </div>
+    </section>
+
+    <section class="menu" id="menu">
+        <p class="tagline">OUR FAVORITES</p>
+        <h2>Discover Our Menu</h2>
+        <p class="section-desc">
+            Freshly made with love, just for you.
+        </p>
+
+        <div class="menu-container" id="products"></div>
+    </section>
+    
+    <section class="contact" id="contact">
+        <p class="tagline">VISIT US</p>
+        <h2>Let's Have a Coffee</h2>
+        <p>We are ready to make your day better.</p>
+        <p>Email: hello@maisoncafe.com</p>
+        <p>Instagram: @maisoncafe</p>
+    </section>
+
+    <footer>
+        <p> 2026 Maison Cafe. All Right Reserved</p>
+    </footer>
+
+    <!-- Chatbot -->
+    <button id="openChat" class="chat-button">Chat with Us</button>
+
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <div>
+                <strong>Maison AI</strong>
+                <small>Online Assistant</small>
+            </div>
+            <button id ="closeChat">x</button>
+            </div>
+
+            <div class="chat-messages" id="messages">
+                <div class="bot-message">
+                    Hi! Welcome to Maison Cafe. Ada yang bisa saya bantu?
+            </div>
+        </div>
+        <form id="chatForm">
+            <input
+            type="text"
+            id="question"
+            placeholder="Tulis pesan..."
+            required
+        >
+        <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
