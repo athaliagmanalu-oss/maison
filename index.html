@@ -1,100 +1,148 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" contant="width=device-width, initial-scale=1.0">
-    <title>Maison Cafe</title>
-    <link rel ="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Café</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <header>
-        <nav class="navbar">
-            <h2>Maison<span>Cafe.</span></h2>
-            
-            <div class="nav-links">
-                <a href="#home">Home</a>
-            <a href="#about">About</a>
-                <a href="#menu">Menu</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </nav>
-    </header>
+<header>
+  <nav class="navbar">
+    <h2>Maison<span> Café.</span></h2>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#menu" class="nav-button">Explore Menu</a>
+  </nav>
+</header>
 
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <p class="tagline">WELCOME TO MAISON CAFE</p>
-            <h1>A Little Coffee,<br>A Lot of Happiness.</h1>
-            <p>
-                Enjoy your favorite coffee and delicious food in a warm and cozy atmosphere.
-            </p>
-            <a href="#menu" class="btn">Explore Menu</a>
-        </div>
-    </section
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="tagline">WELCOME TO MAISON CAFÉ</p>
+    <h1>A Little Taste<br>of Happiness.</h1>
+    <p>Enjoy delicious food, fresh coffee, and beautiful moments with us.</p>
+    <a href="#menu" class="main-button">Explore Our Menu</a>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900" alt="Maison Cafe">
+  </div>
+</section>
 
-    <section class="about" id="about">
-        <div class="about-image"></div>
+<section class="about" id="about">
+  <p class="tagline">OUR STORY</p>
+  <h2>A Place to Relax and Enjoy</h2>
+  <p>
+    Maison Café hadir sebagai tempat untuk menikmati
+    makanan lezat, secangkir kopi, dan momen
+    sederhana bersama orang-orang terdekat.
+  </p>
+</section>
 
-        <div class="about-content">
-            <p class="tagline">OUR STORY</p>
-            <h2>A Cozy Place for Every Moment</h2>
-            <p>
-                Maison Cafe is a cozy plaze to enjoy quality coffee delicious food, 
-                and meaningful moments. We believe every cup has a story to tell.
-            </p>
-        </div>
-    </section>
+<section class="menu" id="menu">
+  <p class="tagline">OUR FAVORITES</p>
+  <h2>Discover Our Menu</h2>
+  <p class="section-desc">A delightful selection made just for you.</p>
 
-    <section class="menu" id="menu">
-        <p class="tagline">OUR FAVORITES</p>
-        <h2>Discover Our Menu</h2>
-        <p class="section-desc">
-            Freshly made with love, just for you.
-        </p>
-
-        <div class="menu-container" id="products"></div>
-    </section>
-    
-    <section class="contact" id="contact">
-        <p class="tagline">VISIT US</p>
-        <h2>Let's Have a Coffee</h2>
-        <p>We are ready to make your day better.</p>
-        <p>Email: hello@maisoncafe.com</p>
-        <p>Instagram: @maisoncafe</p>
-    </section>
-
-    <footer>
-        <p> 2026 Maison Cafe. All Right Reserved</p>
-    </footer>
-
-    <!-- Chatbot -->
-    <button id="openChat" class="chat-button">Chat with Us</button>
-
-    <div class="chat-box" id="chatBox">
-        <div class="chat-header">
-            <div>
-                <strong>Maison AI</strong>
-                <small>Online Assistant</small>
-            </div>
-            <button id ="closeChat">x</button>
-            </div>
-
-            <div class="chat-messages" id="messages">
-                <div class="bot-message">
-                    Hi! Welcome to Maison Cafe. Ada yang bisa saya bantu?
-            </div>
-        </div>
-        <form id="chatForm">
-            <input
-            type="text"
-            id="question"
-            placeholder="Tulis pesan..."
-            required
-        >
-        <button type="submit">Send</button>
-        </form>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600" alt="Cappuccino">
+      <div class="menu-info">
+        <h3>Cappuccino</h3>
+        <p>Rp28.000</p>
+      </div>
     </div>
 
-    <script src="script.js"></script>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600" alt="Matcha Latte">
+      <div class="menu-info">
+        <h3>Matcha Latte</h3>
+        <p>Rp32.000</p>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600" alt="Butter Croissant">
+      <div class="menu-info">
+        <h3>Butter Croissant</h3>
+        <p>Rp25.000</p>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Iced Coffee">
+      <div class="menu-info">
+        <h3>Iced Coffee</h3>
+        <p>Rp25.000</p>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Strawberry Cake">
+      <div class="menu-info">
+        <h3>Strawberry Cake</h3>
+        <p>Rp30.000</p>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600" alt="Avocado Toast">
+      <div class="menu-info">
+        <h3>Avocado Toast</h3>
+        <p>Rp35.000</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <p class="tagline">COME AND VISIT US</p>
+  <h2>Make Every Moment Special</h2>
+  <p>Good food, good coffee, and good company.</p>
+</section>
+
+<footer>
+  <h2>Maison Café.</h2>
+  <p>Good Moments Begin Here.</p>
+  <small>© 2026 Maison Café. All Rights Reserved.</small>
+</footer>
+
+<button class="chat-toggle" id="chatToggle">☕</button>
+
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">
+    <div>
+      <h3>Maison AI</h3>
+      <small>Your virtual café assistant</small>
+    </div>
+    <button id="closeChat">×</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="bot-message">
+      Hai! Selamat datang di Maison Café.
+      Ada yang bisa Maison AI bantu?
+    </div>
+  </div>
+
+  <form id="chatForm">
+    <input
+      type="text"
+      id="question"
+      placeholder="Tulis pesan..."
+      autocomplete="off"
+      required
+    >
+    <button type="submit">➤</button>
+  </form>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
